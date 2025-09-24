@@ -1,13 +1,15 @@
 package LibraryManagement;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class LibraryManagement {
     static ArrayList<Book> br = new ArrayList<>();
     static Scanner sc = new Scanner(System.in);
-
+    static final String library="library.txt";
     public static void main(String[] args) {
+        loadData();
 
         boolean running = true;
         while (running) {
@@ -55,6 +57,7 @@ public class LibraryManagement {
 
         br.add(new Book(id, title, author));
         System.out.println("Book added succesfully.");
+        saveData();
 
     }
 
@@ -101,6 +104,38 @@ public class LibraryManagement {
             }
         }
         System.out.println("Book not found.");
+    }
+    //File Handling
+    public static void saveData(){
+        //try-with-resources
+        try (BufferedWriter writer=new BufferedWriter(new FileWriter(library))){
+            for (Book b : br){
+                writer.write(b.toCSV());
+                writer.newLine();
+            }
+            System.out.println("Data saved to file.");
+        }
+        catch (IOException e){
+            System.out.println("Error saving data: "+e.getMessage());
+        }
+    }
+    public static void loadData(){
+        File file=new File("library.txt");
+        if (!file.exists()){
+            System.out.println("No existing data found");
+            return;
+        }
+        try (BufferedReader reader=new BufferedReader(new FileReader(library))){
+            String line;
+            while ((line=reader.readLine())!=null){
+                Book b=Book.fromCSV(line);
+                if (b!=null) br.add(b);
+            }
+            System.out.println("Loaded "+br.size()+" books from file");
+
+        }catch (IOException e){
+            System.out.println("Error loading data: "+e.getMessage());
+        }
     }
 }
 
