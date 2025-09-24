@@ -2,6 +2,7 @@ package LibraryManagement;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class LibraryManagement {
@@ -18,7 +19,8 @@ public class LibraryManagement {
             System.out.println("2.View all book");
             System.out.println("3.Borrow Book");
             System.out.println("4.Return Book");
-            System.out.println("5.Exit");
+            System.out.println("5.Search Book");
+            System.out.println("6.Exit");
             System.out.println("Enter choice:");
             int choice = sc.nextInt();
             sc.nextLine();
@@ -36,8 +38,13 @@ public class LibraryManagement {
                     returnBook();
                     break;
                 case 5:
+                    searchBook();
+                    break;
+                case 6:
                     running = false;
                     break;
+
+
                 default:
                     System.out.println("Invalid input");
             }
@@ -135,6 +142,27 @@ public class LibraryManagement {
 
         }catch (IOException e){
             System.out.println("Error loading data: "+e.getMessage());
+        }
+    }
+    public static void searchBook(){
+        System.out.println("Search by (1) Title or (2) Author:");
+        int choice=sc.nextInt();
+        sc.nextLine();
+        System.out.println("Enter search keyword:");
+        String keyword=sc.nextLine().toLowerCase();
+        boolean found=false;
+        for (Book b :br){
+            if (choice==1 && b.title.toLowerCase().contains(keyword)){
+                b.display();
+                found=true;
+            } else if (choice==2 && b.author.toLowerCase().contains(keyword)) {
+                b.display();
+                found=true;
+
+            }
+        }
+        if (!found){
+            System.out.println("No matching books found");
         }
     }
 }
